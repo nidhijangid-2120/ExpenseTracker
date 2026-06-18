@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Report | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="nav-bar">
+      <a class="nav-brand" href="index.html">Expense Tracker</a>
+      <div class="nav-links">
+        <a class="btn btn-secondary" href="index.html">Home</a>
+        <a class="btn btn-secondary" href="tracker.html">Tracker</a>
+        <button type="button" class="btn btn-secondary" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <header class="hero hero-report">
+      <div class="hero-content">
+        <p class="eyebrow">Monthly Report</p>
+        <h1>See exactly how your daily spending adds up.</h1>
+        <p>Daily expense entries are converted into clear month-end totals, category trends, and savings opportunities.</p>
+        <div class="hero-actions">
+          <a href="tracker.html" class="btn btn-primary">Add More Expenses</a>
+          <a href="#report" class="btn btn-secondary">View Summary</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card glow-card">
+          <div class="card-header">
+            <span>Report date</span>
+            <strong id="report-month">May 2026</strong>
+          </div>
+          <div class="progress-ring">
+            <div class="progress-fill"></div>
+          </div>
+          <p>Review daily habits and find the best categories to cut first.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="report" class="tracker-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Report Overview</p>
+            <h2>Your monthly expense report is ready.</h2>
+          </div>
+          <div class="summary-pill">Daily totals · Category trends · Month-end insights</div>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-card card animate-in">
+            <h3>Total Spent</h3>
+            <strong id="report-total">₹0</strong>
+          </div>
+          <div class="report-card card animate-in">
+            <h3>Average per day</h3>
+            <strong id="report-average">₹0</strong>
+          </div>
+          <div class="report-card card animate-in">
+            <h3>Top category</h3>
+            <strong id="report-top-category">Food</strong>
+          </div>
+        </div>
+
+        <div class="daily-table card">
+          <div class="list-header">
+            <div>
+              <p class="eyebrow">Daily Spendings</p>
+              <h2>Daily totals for the month.</h2>
+            </div>
+          </div>
+          <div class="table-header report-header">
+            <span>Date</span>
+            <span>Daily Total</span>
+            <span>Entry count</span>
+          </div>
+          <div id="daily-report" class="expense-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="data.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

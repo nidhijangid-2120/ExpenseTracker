@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Report | Expense Tracker{% endblock %}
+{% block content %}
+  <header class="hero hero-report">
+    <div class="hero-content">
+      <p class="eyebrow">Monthly Report</p>
+      <h1>See exactly how your daily spending adds up.</h1>
+      <p>Daily expense entries are converted into clear month-end totals, category trends, and savings opportunities.</p>
+      <div class="hero-actions">
+        <a href=\"{{ url_for('tracker') }}\" class="btn btn-primary">Add More Expenses</a>
+        <a href="#report" class="btn btn-secondary">View Summary</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-card glow-card">
+        <div class="card-header">
+          <span>Report date</span>
+          <strong>{{ month or 'No data' }}</strong>
+        </div>
+        <div class="progress-ring">
+          <div class="progress-fill"></div>
+        </div>
+        <p>Review daily habits and find the best categories to cut first.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="report" class="tracker-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Report Overview</p>
+          <h2>Your monthly expense report is ready.</h2>
+        </div>
+        <div class="summary-pill">Daily totals · Category trends · Month-end insights</div>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-card card animate-in">
+          <h3>Total Spent</h3>
+          <strong>₹{{ total }}</strong>
+        </div>
+        <div class="report-card card animate-in">
+          <h3>Average per day</h3>
+          <strong>₹{{ average|round(0) }}</strong>
+        </div>
+        <div class="report-card card animate-in">
+          <h3>Top category</h3>
+          <strong>{% if top_categories %}{{ top_categories[0][0] }} (₹{{ top_categories[0][1]|round(0) }}){% else %}N/A{% endif %}</strong>
+        </div>
+      </div>
+
+      <div class="daily-table card">
+        <div class="list-header">
+          <div>
+            <p class="eyebrow">Daily Spendings</p>
+            <h2>Daily totals for the month.</h2>
+          </div>
+        </div>
+        <div class="table-header report-header">
+          <span>Date</span>
+          <span>Daily Total</span>
+          <span>Entry count</span>
+        </div>
+        <div class="expense-list">
+          {% for date, info in daily.items() %}
+            <div class="expense-item">
+              <span>{{ date }}</span>
+              <span class="amount">₹{{ info.total|round(0) }}</span>
+              <span>{{ info.count }} entries</span>
+            </div>
+          {% else %}
+            <div class="expense-item"><span>No expenses recorded for this month.</span></div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="daily-table card">
+        <div class="list-header">
+          <div>
+            <p class="eyebrow">Category Breakdown</p>
+            <h2>Top categories by spending.</h2>
+          </div>
+        </div>
+        <div class="table-header report-header">
+          <span>Category</span>
+          <span>Total Spent</span>
+        </div>
+        <div class="expense-list">
+          {% for category, amount in top_categories %}
+            <div class="expense-item">
+              <span>{{ category }}</span>
+              <span class="amount">₹{{ amount|round(0) }}</span>
+            </div>
+          {% else %}
+            <div class="expense-item"><span>No category data available.</span></div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}

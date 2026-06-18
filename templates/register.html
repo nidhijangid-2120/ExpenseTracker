@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Register | Expense Tracker{% endblock %}
+{% block content %}
+  <div class="auth-shell">
+    <div class="auth-card card animate-in">
+      <p class="eyebrow">Create account</p>
+      <h1>Register for Expense Tracker</h1>
+      {% if error %}
+        <p class="error-message">{{ error }}</p>
+      {% endif %}
+      <form method="post" action="{{ url_for('register') }}">
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="1234567890" />
+        </div>
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Create password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+      <p class="auth-note">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+  </div>
+{% endblock %}

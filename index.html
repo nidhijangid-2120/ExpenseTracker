@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="nav-bar">
+      <a class="nav-brand" href="index.html">Expense Tracker</a>
+      <div class="nav-links">
+        <a class="btn btn-secondary" href="login.html">Login</a>
+        <a class="btn btn-secondary" href="register.html">Register</a>
+      </div>
+    </nav>
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Expense Tracker</p>
+        <h1>Track every rupee. Reduce every waste.</h1>
+        <p>Beautifully visualize your monthly spending, reveal savings potential, and manage budgets with motion-powered clarity.</p>
+        <div class="hero-actions">
+          <a href="tracker.html" class="btn btn-primary">Go to Tracker</a>
+          <a href="report.html" class="btn btn-secondary">View Report</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card glow-card">
+          <div class="card-header">
+            <span>Monthly budget</span>
+            <strong>₹23,450</strong>
+          </div>
+          <div class="progress-ring">
+            <div class="progress-fill"></div>
+          </div>
+          <p>Stay below ₹30K and watch savings grow.</p>
+        </div>
+        <div class="floating-cards">
+          <div class="mini-card pulse"><span>Food</span><strong>₹5,200</strong></div>
+          <div class="mini-card drift"><span>Travel</span><strong>₹2,800</strong></div>
+          <div class="mini-card pulse"><span>Utilities</span><strong>₹1,450</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="feature-grid">
+        <div class="feature-card card animate-in">
+          <h2>Daily expense capture</h2>
+          <p>Enter every small item immediately, from a snack to a taxi fare. The tracker stores each entry for monthly review.</p>
+        </div>
+        <div class="feature-card card animate-in">
+          <h2>Smart spending report</h2>
+          <p>At month-end, review daily totals, category spend, and the biggest opportunities to cut waste.</p>
+        </div>
+        <div class="feature-card card animate-in">
+          <h2>Actionable insights</h2>
+          <p>See which categories are costing the most and use the report to reduce recurring spend.</p>
+        </div>
+      </section>
+
+      <section class="callout-panel card">
+        <div>
+          <p class="eyebrow">Get started</p>
+          <h2>Use the tracker page to log expenses and the report page to analyze them.</h2>
+        </div>
+        <div class="callout-actions">
+          <a href="tracker.html" class="btn btn-primary">Go to Tracker</a>
+          <a href="report.html" class="btn btn-secondary">View Report</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

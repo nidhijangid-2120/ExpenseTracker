@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="nav-bar">
+      <a class="nav-brand" href="index.html">Expense Tracker</a>
+      <div class="nav-links">
+        <a class="btn btn-secondary" href="index.html">Home</a>
+        <a class="btn btn-secondary" href="report.html">Monthly Report</a>
+        <button type="button" class="btn btn-secondary" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Daily Tracker</p>
+        <h1>Capture every expense the moment it happens.</h1>
+        <p>Enter small spendings immediately so the monthly report accurately reflects your real habits.</p>
+        <div class="hero-actions">
+          <a href="#tracker" class="btn btn-primary">Add Expense</a>
+          <a href="report.html" class="btn btn-secondary">View Report</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-card glow-card">
+          <div class="card-header">
+            <span>Log today</span>
+            <strong>₹0</strong>
+          </div>
+          <div class="progress-ring">
+            <div class="progress-fill"></div>
+          </div>
+          <p>Track every small item and see the month-end report grow from real spendings.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="tracker" class="tracker-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Expense Entry</p>
+            <h2>Add each expense, even the little ones.</h2>
+          </div>
+          <div class="summary-pill">Daily detail · Instant totals · Monthly report</div>
+        </div>
+
+        <div class="tracker-grid">
+          <div class="tracker-form card">
+            <form id="expense-form">
+              <div class="field-group">
+                <label for="item">Expense</label>
+                <input id="item" name="item" type="text" placeholder="Snack, tea, parking" required />
+              </div>
+              <div class="field-group">
+                <label for="amount">Amount</label>
+                <input id="amount" name="amount" type="number" min="1" placeholder="₹120" required />
+              </div>
+              <div class="field-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="date">Date</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+          </div>
+
+          <div class="live-summary card animate-in">
+            <div class="summary-grid">
+              <div class="summary-box">
+                <span>Total Spent</span>
+                <strong id="total-spent">₹0</strong>
+              </div>
+              <div class="summary-box">
+                <span>Expenses</span>
+                <strong id="expense-count">0</strong>
+              </div>
+              <div class="summary-box">
+                <span>Highest</span>
+                <strong id="highest-expense">₹0</strong>
+              </div>
+            </div>
+            <div class="progress-list">
+              <div class="progress-item"><span>Food</span><span id="cat-food">₹0</span></div>
+              <div class="progress-item"><span>Transport</span><span id="cat-transport">₹0</span></div>
+              <div class="progress-item"><span>Bills</span><span id="cat-bills">₹0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="insights" class="expense-list-card card">
+        <div class="list-header">
+          <div>
+            <p class="eyebrow">Expense Log</p>
+            <h2>Review each spending entry.</h2>
+          </div>
+          <button id="clear-all" class="btn btn-secondary">Clear All</button>
+        </div>
+        <div class="table-header">
+          <span>Item</span>
+          <span>Category</span>
+          <span>Date</span>
+          <span>Amount</span>
+          <span></span>
+        </div>
+        <div id="expense-list" class="expense-list"></div>
+        <p class="note">Every added expense feeds the monthly report automatically.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

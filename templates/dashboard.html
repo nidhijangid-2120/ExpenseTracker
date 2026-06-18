@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+{% block content %}
+  <header class="hero hero-report">
+    <div class="hero-content">
+      <p class="eyebrow">Dashboard</p>
+      <h1>Monthly insights at a glance.</h1>
+      <p>Compare spending by month, category, and daily trends with animated charts built for every user.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('tracker') }}" class="btn btn-primary">Add Expense</a>
+        <a href="{{ url_for('report') }}" class="btn btn-secondary">View Report</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-card glow-card">
+        <div class="card-header">
+          <span>Current month</span>
+          <strong>₹{{ current_month_total }}</strong>
+        </div>
+        <div class="progress-ring">
+          <div class="progress-fill" id="monthProgressFill"></div>
+        </div>
+        <p>{{ current_month_label }} · {{ monthly_change_text }}</p>
+      </div>
+      <div class="floating-cards">
+        <div class="mini-card pulse"><span>Highest category</span><strong>{{ top_category or 'N/A' }}</strong></div>
+        <div class="mini-card drift"><span>Monthly average</span><strong>₹{{ monthly_average }}</strong></div>
+        <div class="mini-card pulse"><span>Expense count</span><strong>{{ total_count }}</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const progressFill = document.getElementById('monthProgressFill');
+      if (progressFill) {
+        progressFill.style.width = '{{ current_month_progress | default(0) }}%';
+      }
+    });
+  </script>
+
+  <main>
+    <div id="dashboard-data"
+         data-month-labels='{{ month_labels|tojson }}'
+         data-month-values='{{ month_values|tojson }}'
+         data-category-labels='{{ category_labels|tojson }}'
+         data-category-values='{{ category_values|tojson }}'
+         data-daily-labels='{{ daily_labels|tojson }}'
+         data-daily-values='{{ daily_values|tojson }}'
+         style="display:none;"></div>
+
+    <section class="dashboard-grid">
+      <div class="chart-card card animate-in">
+        <div class="chart-header">
+          <p class="eyebrow">Month-over-month</p>
+          <h2>Spending trend</h2>
+        </div>
+        <div class="chart-frame">
+          <canvas id="monthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card card animate-in">
+        <div class="chart-header">
+          <p class="eyebrow">Category comparison</p>
+          <h2>Monthly category share</h2>
+        </div>
+        <div class="chart-frame">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card card animate-in">
+        <div class="chart-header">
+          <p class="eyebrow">Daily velocity</p>
+          <h2>Average daily spend</h2>
+        </div>
+        <div class="chart-frame mini-chart-frame">
+          <canvas id="dailyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="insight-card card animate-in">
+        <div class="chart-header">
+          <p class="eyebrow">Top months</p>
+          <h2>Highest spending months</h2>
+        </div>
+        <ul class="insight-list">
+          {% for month, total in top_months %}
+            <li><span>{{ month }}</span><strong>₹{{ total }}</strong></li>
+          {% else %}
+            <li>No data available</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
