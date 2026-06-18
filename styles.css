@@ -387,6 +387,17 @@ main {
   outline: 2px solid rgba(108, 99, 255, 0.35);
 }
 
+.field-group select option {
+  background: #0d1726;
+  color: #edf2ff;
+  padding: 8px 0;
+}
+
+.field-group select option:checked {
+  background: rgba(108, 99, 255, 0.4);
+  color: #edf2ff;
+}
+
 .summary-grid {
   display: grid;
   gap: 18px;
